@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="meta.title" data-desc-key="meta.description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>__FULL_NAME__ — Information Systems student, KBTU</title>
+  <meta name="description" content="Personal website: third-year Information Systems student at KBTU, Almaty. Education, subjects, achievements, projects and plans.">
+  <meta name="theme-color" content="#0f6b6b">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#intro">
+        <span class="brand-mark" aria-hidden="true" data-profile="initials">__INITIALS__</span>
+        <span class="brand-name" data-profile="name">__FULL_NAME__</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+        <ul>
+          <li><a href="#intro" data-i18n="nav.about">About</a></li>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:langGroup" aria-label="Choose language">
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" aria-label="Қазақша" lang="kk">KK</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" aria-label="Русский" lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="true" aria-label="English" lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 01 Intro -->
+    <section class="hero" id="intro" data-section="intro" aria-labelledby="intro-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="kicker" data-i18n="intro.kicker">Information Systems · KBTU · Almaty</p>
+          <h1 id="intro-title">
+            <span class="hello" data-i18n="intro.hello">Hi, I'm</span>
+            <span class="hero-name" data-profile="name">__FULL_NAME__</span>
+          </h1>
+          <p class="hero-lead" data-i18n="intro.text">I'm a third-year Information Systems student at Kazakh-British Technical University. I'm interested in the whole path of software — from the mathematics behind it to the web interface, the data pipeline and the server it all runs on.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" data-i18n="intro.cta">See my projects</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="intro.cta2">Contact me</a>
+          </div>
+        </div>
+        <div class="hero-badge" role="img" data-i18n-attr="aria-label:intro.avatarLabel" aria-label="Monogram with my initials">
+          <span data-profile="initials" aria-hidden="true">__INITIALS__</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Education -->
+    <section class="section" id="education" data-section="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-no" aria-hidden="true">02</span>
+          <h2 id="education-title" data-i18n="education.title">Education</h2>
+          <p class="section-lead" data-i18n="education.lead">My path through university and school.</p>
+        </header>
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <h3 data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
+            <p class="meta" data-i18n="edu.kbtu.meta">Bachelor's programme · Information Systems · 3rd year</p>
+            <p data-i18n="edu.kbtu.text">I study how information systems are designed, built and run in organizations: programming, working with data and business processes.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <h3 data-i18n="edu.school.name">Lyceum No. 172, Almaty</h3>
+            <p class="meta" data-i18n="edu.school.meta">Secondary education · before KBTU</p>
+            <p data-i18n="edu.school.text">The school I studied at before entering university.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 Subjects -->
+    <section class="section section-alt" id="subjects" data-section="subjects" aria-labelledby="subjects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-no" aria-hidden="true">03</span>
+          <h2 id="subjects-title" data-i18n="subjects.title">Completed subjects</h2>
+          <p class="section-lead" data-i18n="subjects.lead">A selection of courses I have already completed at KBTU.</p>
+        </header>
+        <ul class="grid grid-4">
+          <li class="card reveal">
+            <h3 data-i18n="sub.ds.name">Discrete Structures</h3>
+            <p data-i18n="sub.ds.text">The mathematics of computing: logic, sets, relations, combinatorics, graphs and proofs.</p>
+          </li>
+          <li class="card reveal">
+            <h3 data-i18n="sub.web.name">Web Development</h3>
+            <p data-i18n="sub.web.text">Building web applications with Django on the server side and Angular on the client side.</p>
+          </li>
+          <li class="card reveal">
+            <h3 data-i18n="sub.biz.name">Fundamentals of Business for Information Systems</h3>
+            <p data-i18n="sub.biz.text">How companies work and how information systems support their processes and decisions.</p>
+          </li>
+          <li class="card reveal">
+            <h3 data-i18n="sub.devops.name">DevOps</h3>
+            <p data-i18n="sub.devops.text">How software is built, delivered and deployed to servers, and kept running after release.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 Activities -->
+    <section class="section" id="activities" data-section="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-no" aria-hidden="true">04</span>
+          <h2 id="activities-title" data-i18n="activities.title">Achievements &amp; hobbies</h2>
+          <p class="section-lead" data-i18n="activities.lead">What I do outside the classroom.</p>
+        </header>
+        <ul class="grid grid-3">
+          <li class="card card-award reveal">
+            <span class="badge badge-award" data-i18n="act.badge.award">2nd place</span>
+            <h3 data-i18n="act.olymp.name">Physics Olympiad</h3>
+            <p data-i18n="act.olymp.text">Second place in a physics olympiad.</p>
+          </li>
+          <li class="card reveal">
+            <span class="badge" data-i18n="act.badge.hobby">Hobby</span>
+            <h3 data-i18n="act.swim.name">Swimming</h3>
+            <p data-i18n="act.swim.text">One of my main hobbies — a way to rest and stay in shape.</p>
+          </li>
+          <li class="card reveal">
+            <span class="badge" data-i18n="act.badge.hobby">Hobby</span>
+            <h3 data-i18n="act.hike.name">Hiking</h3>
+            <p data-i18n="act.hike.text">My other favourite activity — walking trails and spending time in nature.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 Projects -->
+    <section class="section section-alt" id="projects" data-section="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-no" aria-hidden="true">05</span>
+          <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
+          <p class="section-lead" data-i18n="projects.lead">Things I have built. The code is on my GitHub.</p>
+        </header>
+        <ul class="grid grid-3">
+          <li class="card project reveal">
+            <span class="tag" data-i18n="proj.movie.tag">Web application</span>
+            <h3 data-i18n="proj.movie.name">KBTU Movie Tracker</h3>
+            <p data-i18n="proj.movie.text">A web app for movie fans: add films to a watchlist, write reviews, rate them with stars and filter the list.</p>
+            <a class="link-arrow" href="https://github.com/aknuraru" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.link">Open on GitHub</span>
+              <span class="visually-hidden" data-i18n="proj.newTab">(opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="card project reveal">
+            <span class="tag" data-i18n="proj.data.tag">Data engineering</span>
+            <h3 data-i18n="proj.data.name">End-to-end data engineering pipeline</h3>
+            <p data-i18n="proj.data.text">A pipeline that takes data from its source through processing and storage to a ready-to-use result.</p>
+            <a class="link-arrow" href="https://github.com/aknuraru" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.link">Open on GitHub</span>
+              <span class="visually-hidden" data-i18n="proj.newTab">(opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="card project reveal">
+            <span class="tag" data-i18n="proj.site.tag">HTML · CSS · JavaScript</span>
+            <h3 data-i18n="proj.site.name">This website</h3>
+            <p data-i18n="proj.site.text">A personal site in Kazakh, Russian and English, built with an AI assistant (vibe coding) through a documented process for the Software Engineering course.</p>
+            <a class="link-arrow" href="https://github.com/aknuraru/tsis01-24B031978" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.link">Open on GitHub</span>
+              <span class="visually-hidden" data-i18n="proj.newTab">(opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 Plans -->
+    <section class="section" id="plans" data-section="plans" aria-labelledby="plans-title">
+      <div class="container narrow">
+        <header class="section-head reveal">
+          <span class="section-no" aria-hidden="true">06</span>
+          <h2 id="plans-title" data-i18n="plans.title">Future plans</h2>
+        </header>
+        <p class="plans-text reveal" data-i18n="plans.text">My goal is to become a strong IT specialist and work on products for international companies. Next steps: finish my degree at KBTU, deepen my skills in web development, data engineering and DevOps, and keep building my own projects.</p>
+      </div>
+    </section>
+
+    <!-- 07 Contact + 08 Privacy -->
+    <div class="section section-dark">
+      <div class="container split">
+        <section id="contact" data-section="contact" aria-labelledby="contact-title" class="reveal">
+          <span class="section-no" aria-hidden="true">07</span>
+          <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+          <p data-i18n="contact.text">The best way to reach me is through GitHub. I don't publish my phone number or address on this site.</p>
+          <a class="btn btn-light" href="https://github.com/aknuraru" target="_blank" rel="noopener noreferrer me">
+            <span data-i18n="contact.github">GitHub: aknuraru</span>
+            <span class="visually-hidden" data-i18n="proj.newTab">(opens in a new tab)</span>
+          </a>
+        </section>
+        <section id="privacy" data-section="privacy" aria-labelledby="privacy-title" class="reveal">
+          <span class="section-no" aria-hidden="true">08</span>
+          <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
+          <p data-i18n="privacy.short">This site has no cookies, analytics, forms or trackers. It only remembers your chosen language in your browser. I don't publish my phone number, address, grades or documents.</p>
+          <a class="link-arrow light" href="privacy.html" data-keep-lang data-i18n="privacy.more">Read the full privacy statement</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> <span data-profile="name">__FULL_NAME__</span>. <span data-i18n="footer.made">Built for the KBTU Software Engineering course (TSIS 01).</span></p>
+      <p class="footer-links">
+        <a href="privacy.html" data-keep-lang data-i18n="footer.privacy">Privacy</a>
+        <a href="#intro" data-i18n="footer.top">Back to top</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

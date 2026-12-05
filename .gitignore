@@ -1,0 +1,15 @@
+# Never commit secrets or hosting credentials
+.env
+*.env
+.ftpconfig
+sftp-config.json
+.vscode/sftp.json
+*.pem
+*.key
+# OS / editor
+.DS_Store
+Thumbs.db
+node_modules/
+# local test output
+test-results/
+tools/__pycache__/

@@ -1,0 +1,33 @@
+# TSIS 01 - Apache config for InfinityFree (htdocs/)
+
+# UTF-8 for all text responses (NFR-08)
+AddDefaultCharset UTF-8
+AddType image/svg+xml .svg
+
+# Force HTTPS (NFR-04). InfinityFree sits behind a proxy, so check both.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Custom not-found page
+ErrorDocument 404 /404.html
+
+# No directory listings
+Options -Indexes
+
+# Security headers (ignored silently if mod_headers is unavailable)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# Block access to hidden/backup files (e.g. .git, .env, *.bak)
+<FilesMatch "(^\.|\.(bak|old|orig|swp|log|ini|sql)$)">
+  Require all denied
+</FilesMatch>
