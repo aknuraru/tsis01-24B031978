@@ -2,15 +2,63 @@
 
 ## Hosting platforms (all must use HTTPS)
 
+| Platform | Use | URL | HTTPS |
+| --- | --- | --- | --- |
+| InfinityFree (free plan, free subdomain) | Website hosting | https://__SITE_HOST__ | Free SSL certificate issued in the InfinityFree client area and installed; forced in `.htaccess` |
+| GitHub | Public source repository | https://github.com/aknuraru/tsis01-24B031978 | Yes (GitHub default) |
+| Claude (claude.ai) | Vibe-coding platform (AI assistant) | https://claude.ai | Yes |
+
+No paid hosting or domain was bought.
+
+## Deployment steps
+
+1. Create an InfinityFree account and a hosting account with a free subdomain (for example `24b031978.<extension>`).
+2. In the client area, open **SSL Certificates** and request the free certificate for the subdomain. Wait until it shows "Active", then install it on the hosting account. (InfinityFree subdomains on some extensions get SSL automatically. Check the "SSL" status.)
+3. Open **File Manager** → `htdocs/`. Delete the default `index2.html` file.
+4. Upload **the contents** of `src/`: `index.html`, `privacy.html`, `404.html`, `robots.txt`, `.htaccess` and the `assets/` folder. The `.htaccess` file is hidden; make sure it was uploaded.
+5. Wait a few minutes (InfinityFree caches), then open `http://` and `https://` versions of the URL and confirm that the `http://` version redirects to `https://`.
+6. Run the checks below and record results.
+
 ## Public URL
+
+https://__SITE_HOST__
 
 ## Release tag
 
+- Tag: `v1.0`
+- Commit SHA (`git rev-parse v1.0`): `________________________________________` (40 characters, filled in after tagging)
+
 ## Launch date
+
+________ December 2026
 
 ## Screenshots
 
+Taken from the **deployed** site, saved in `docs/evidence/deployed/`:
+
+- `desktop-en.png`, `desktop-ru.png`, `desktop-kk.png`
+- `mobile-375-kk.png`, `mobile-menu-open.png`
+- `https-padlock.png` (browser address bar showing the padlock)
+
+Local pre-deployment screenshots are in `docs/evidence/tests/`.
+
 ## Checks on hosted site
+
+| Check | How | Result |
+| --- | --- | --- |
+| HTTPS works, padlock shown, http → https redirect | Open both URLs in a browser | ________ |
+| Automated suite on public URL | `python3 tools/run_tests.py https://__SITE_HOST__` | ________ |
+| All three languages on every page | Click KK / RU / EN on `/`, `/privacy.html`, a wrong URL (404) | ________ |
+| Kazakh and Cyrillic letters display correctly (ә ғ қ ң ө ұ ү і) | Visual check in KK | ________ |
+| All navigation links and both GitHub links work | Click each | ________ |
+| All assets load (CSS, JS, favicon, background) | DevTools → Network, no 404 | ________ |
+| Mobile layout and menu on a real phone | Open on phone, tap ☰ | ________ |
+| Custom 404 page | Open `/does-not-exist` | ________ |
 
 ## Hosting limitations
 
+- InfinityFree runs a browser-check (JavaScript/cookie test) on first visits. It can block simple scrapers and `curl`, but real browsers pass it.
+- The free plan has daily limits on hits and CPU. The site is static and small, so it should stay well under them.
+- Changes can take a few minutes to appear because of caching.
+- `mod_headers` support on the free plan is not guaranteed. The security headers in `.htaccess` sit inside `<IfModule>`, so the site works either way, and the CSP is also set with a `<meta>` tag.
+- No server-side e-mail or databases are used, so the free-plan limits on those do not apply.
