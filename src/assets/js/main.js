@@ -75,7 +75,7 @@
         var link = map[entry.target.id];
         if (!link || !entry.isIntersecting) return;
         for (var k = 0; k < links.length; k++) links[k].removeAttribute("aria-current");
-        link.setAttribute("aria-current", "true");
+        link.setAttribute("aria-current", "location");
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(map).forEach(function (id) {

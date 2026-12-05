@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>__FULL_NAME__ — Information Systems student, KBTU</title>
-  <meta name="description" content="Personal website: third-year Information Systems student at KBTU, Almaty. Education, subjects, achievements, projects and plans.">
+  <meta name="description" content="Personal website of __FULL_NAME__: third-year Information Systems student at KBTU, Almaty. Education, subjects, achievements, projects and plans.">
   <meta name="theme-color" content="#0f6b6b">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -29,7 +29,7 @@
           <li><a href="#intro" data-i18n="nav.about">About</a></li>
           <li><a href="#education" data-i18n="nav.education">Education</a></li>
           <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
-          <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Achievements</a></li>
           <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
           <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
@@ -38,11 +38,11 @@
 
       <div class="header-tools">
         <div class="lang-switch" role="group" data-i18n-attr="aria-label:langGroup" aria-label="Choose language">
-          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" aria-label="Қазақша" lang="kk">KK</button>
-          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" aria-label="Русский" lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="true" aria-label="English" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" aria-label="KK — Қазақша" title="Қазақша">KK</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" aria-label="RU — Русский" title="Русский">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="true" aria-label="EN — English" title="English">EN</button>
         </div>
-        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.open" aria-label="Open menu">
           <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
@@ -157,32 +157,32 @@
         <header class="section-head reveal">
           <span class="section-no" aria-hidden="true">05</span>
           <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
-          <p class="section-lead" data-i18n="projects.lead">Things I have built. The code is on my GitHub.</p>
+          <p class="section-lead" data-i18n="projects.lead">Things I have built. More of my code is on my GitHub profile.</p>
         </header>
         <ul class="grid grid-3">
           <li class="card project reveal">
             <span class="tag" data-i18n="proj.movie.tag">Web application</span>
-            <h3 data-i18n="proj.movie.name">KBTU Movie Tracker</h3>
+            <h3 id="proj-movie-title" data-i18n="proj.movie.name">KBTU Movie Tracker</h3>
             <p data-i18n="proj.movie.text">A web app for movie fans: add films to a watchlist, write reviews, rate them with stars and filter the list.</p>
-            <a class="link-arrow" href="https://github.com/aknuraru" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="proj.link">Open on GitHub</span>
+            <a class="link-arrow" aria-describedby="proj-movie-title" href="https://github.com/aknuraru" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.linkProfile">My GitHub profile</span>
               <span class="visually-hidden" data-i18n="proj.newTab">(opens in a new tab)</span>
             </a>
           </li>
           <li class="card project reveal">
             <span class="tag" data-i18n="proj.data.tag">Data engineering</span>
-            <h3 data-i18n="proj.data.name">End-to-end data engineering pipeline</h3>
+            <h3 id="proj-data-title" data-i18n="proj.data.name">End-to-end data engineering pipeline</h3>
             <p data-i18n="proj.data.text">A pipeline that takes data from its source through processing and storage to a ready-to-use result.</p>
-            <a class="link-arrow" href="https://github.com/aknuraru" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="proj.link">Open on GitHub</span>
+            <a class="link-arrow" aria-describedby="proj-data-title" href="https://github.com/aknuraru" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.linkProfile">My GitHub profile</span>
               <span class="visually-hidden" data-i18n="proj.newTab">(opens in a new tab)</span>
             </a>
           </li>
           <li class="card project reveal">
             <span class="tag" data-i18n="proj.site.tag">HTML · CSS · JavaScript</span>
-            <h3 data-i18n="proj.site.name">This website</h3>
+            <h3 id="proj-site-title" data-i18n="proj.site.name">This website</h3>
             <p data-i18n="proj.site.text">A personal site in Kazakh, Russian and English, built with an AI assistant (vibe coding) through a documented process for the Software Engineering course.</p>
-            <a class="link-arrow" href="https://github.com/aknuraru/tsis01-24B031978" target="_blank" rel="noopener noreferrer">
+            <a class="link-arrow" aria-describedby="proj-site-title" href="https://github.com/aknuraru/tsis01-24B031978" target="_blank" rel="noopener noreferrer">
               <span data-i18n="proj.link">Open on GitHub</span>
               <span class="visually-hidden" data-i18n="proj.newTab">(opens in a new tab)</span>
             </a>
@@ -217,7 +217,7 @@
         <section id="privacy" data-section="privacy" aria-labelledby="privacy-title" class="reveal">
           <span class="section-no" aria-hidden="true">08</span>
           <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
-          <p data-i18n="privacy.short">This site has no cookies, analytics, forms or trackers. It only remembers your chosen language in your browser. I don't publish my phone number, address, grades or documents.</p>
+          <p data-i18n="privacy.short">The site itself sets no cookies and has no analytics, forms or trackers. It only remembers your chosen language in your browser. I don't publish my phone number, address, grades or documents.</p>
           <a class="link-arrow light" href="privacy.html" data-keep-lang data-i18n="privacy.more">Read the full privacy statement</a>
         </section>
       </div>

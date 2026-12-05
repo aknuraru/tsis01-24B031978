@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-title-key="meta.notFoundTitle" data-desc-key="meta.privacyDescription">
+<html lang="en" data-title-key="meta.notFoundTitle" data-desc-key="meta.notFoundDescription">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Page not found — __FULL_NAME__</title>
-  <meta name="description" content="Page not found.">
+  <meta name="description" content="This page does not exist or has been moved.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0f6b6b">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <script src="/assets/js/main.js" defer></script>
 </head>
 <body class="subpage">
-  <a class="skip-link" href="/index.html#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -30,7 +30,7 @@
           <li><a href="/index.html#intro" data-keep-lang data-i18n="nav.about">About</a></li>
           <li><a href="/index.html#education" data-keep-lang data-i18n="nav.education">Education</a></li>
           <li><a href="/index.html#subjects" data-keep-lang data-i18n="nav.subjects">Subjects</a></li>
-          <li><a href="/index.html#activities" data-keep-lang data-i18n="nav.activities">Activities</a></li>
+          <li><a href="/index.html#activities" data-keep-lang data-i18n="nav.activities">Achievements</a></li>
           <li><a href="/index.html#projects" data-keep-lang data-i18n="nav.projects">Projects</a></li>
           <li><a href="/index.html#plans" data-keep-lang data-i18n="nav.plans">Plans</a></li>
           <li><a href="/index.html#contact" data-keep-lang data-i18n="nav.contact">Contact</a></li>
@@ -39,11 +39,11 @@
 
       <div class="header-tools">
         <div class="lang-switch" role="group" data-i18n-attr="aria-label:langGroup" aria-label="Choose language">
-          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" aria-label="Қазақша" lang="kk">KK</button>
-          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" aria-label="Русский" lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="true" aria-label="English" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false" aria-label="KK — Қазақша" title="Қазақша">KK</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false" aria-label="RU — Русский" title="Русский">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="true" aria-label="EN — English" title="English">EN</button>
         </div>
-        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.open" aria-label="Open menu">
           <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
@@ -56,7 +56,7 @@
         <p class="nf-code" aria-hidden="true">404</p>
         <h1 id="nf-title" data-i18n="nf.title">Page not found</h1>
         <p data-i18n="nf.text">This page does not exist or has been moved.</p>
-        <p><a class="btn btn-primary" href="/" data-i18n="backhome">Back to home</a></p>
+        <p><a class="btn btn-primary" href="/index.html" data-keep-lang data-i18n="backhome">Back to home</a></p>
       </div>
     </section>
   </main>

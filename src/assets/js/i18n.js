@@ -54,7 +54,7 @@
     var value = dict[key];
     if (typeof value !== "string") value = CONTENT[DEFAULT_LANG][key];
     if (typeof value !== "string") return null;
-    return value.replace(/\{name\}/g, PROFILE.name);
+    return value.replace(/\{name\}/g, function () { return PROFILE.name; });
   }
 
   function render(code) {
@@ -94,6 +94,18 @@
       buttons[b].setAttribute("aria-pressed", active ? "true" : "false");
     }
 
+    // Keep internal links in the chosen language (also for "open in new tab").
+    var keep = document.querySelectorAll("a[data-keep-lang]");
+    for (var n = 0; n < keep.length; n++) {
+      var base = keep[n].getAttribute("data-href") || keep[n].getAttribute("href");
+      keep[n].setAttribute("data-href", base);
+      try {
+        var url = new URL(base, window.location.href);
+        url.searchParams.set("lang", code);
+        keep[n].setAttribute("href", url.pathname + url.search + url.hash);
+      } catch (e) { /* leave link unchanged */ }
+    }
+
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { lang: code } }));
   }
 
@@ -121,17 +133,6 @@
         setLanguage(event.currentTarget.getAttribute("data-lang"));
       });
     }
-    // Keep internal links in the chosen language.
-    document.addEventListener("click", function (event) {
-      var link = event.target.closest && event.target.closest("a[data-keep-lang]");
-      if (!link) return;
-      var code = document.documentElement.lang;
-      try {
-        var url = new URL(link.getAttribute("href"), window.location.href);
-        url.searchParams.set("lang", code);
-        link.setAttribute("href", url.pathname + url.search + url.hash);
-      } catch (e) { /* leave link unchanged */ }
-    });
     render(pickLanguage());
   }
 

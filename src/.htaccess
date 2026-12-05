@@ -18,13 +18,19 @@ ErrorDocument 404 /404.html
 # No directory listings
 Options -Indexes
 
+# InfinityFree terminates TLS at a proxy, so Apache's HTTPS variable is not set.
+# Detect HTTPS from the forwarded header instead (used for HSTS below).
+SetEnvIf X-Forwarded-Proto "^https$" IS_HTTPS=1
+SetEnvIf HTTPS "^on$" IS_HTTPS=1
+
 # Security headers (ignored silently if mod_headers is unavailable)
 <IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" env=IS_HTTPS
 </IfModule>
 
 # Block access to hidden/backup files (e.g. .git, .env, *.bak)
