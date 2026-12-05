@@ -17,7 +17,7 @@ The traceability table that maps every acceptance criterion AC-01…AC-12 to tes
 | AC-11 | T-11 |
 | AC-12 | T-12 |
 
-Extra tests without an AC: T-13, T-14, T-16, T-18, T-19, T-20, T-21.
+Extra tests without an AC: T-13, T-14, T-16, T-18, T-19, T-20, T-21. Manual tests M-01…M-06 and deployed-site checks D-01…D-05 also map to AC-01, AC-02, AC-04, AC-05, AC-06 and AC-08.
 
 ## Automated checks
 
@@ -43,9 +43,15 @@ Protocol: a person who has not seen the site gets these tasks on their own phone
 | M-05 | "Open the site in Firefox or Safari and switch language." (browser compatibility) |
 | M-06 | "Was anything confusing, wrong or badly translated?" (open feedback) |
 
-Tester: ________ (first name only, with permission). Date: ________. Devices and browsers: ________.
+- **Tester:** Dana, a friend (first name only, with permission).
+- **Date:** 5 December 2026.
+- **Device and browser:** iPhone, Safari (iOS), on the public site https://24b031978.freedev.app.
+- **Results:** all six tasks completed without help (M-01…M-06 in `tests.csv`, all PASS).
+- **Feedback:** everything works well, and she found no typos or translation mistakes.
+- **Defects found:** none.
+- **Not covered:** Firefox was not tested. Safari (iOS) and Chromium (automated) were.
 
-Results and observations: ________
+The source file for these rows is `evidence/manual/manual_tests.csv`.
 
 ## Defects and corrections
 

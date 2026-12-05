@@ -1,0 +1,12 @@
+test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+M-01,AC-02,manual,"Tester (Dana, iPhone, Safari) switches the public site to Kazakh, then to Russian","All text changes language each time","Switched without help; text changed to Kazakh and to Russian",PASS,2026-12-05,"Observed by me; docs/evidence/deployed/mobile-kk-https.png",
+M-02,AC-04,manual,"Tester finds where I studied before university","Finds Lyceum No. 172 in Education","Found it in the Education section",PASS,2026-12-05,Observed by me,
+M-03,AC-06,manual,"Tester opens the mobile menu on the phone and goes to Projects","Menu opens; Projects section shown","Opened the menu and reached Projects",PASS,2026-12-05,Observed by me,
+M-04,AC-08,manual,"Tester finds how to contact me","Finds the GitHub link in Contact","Found the GitHub contact",PASS,2026-12-05,Observed by me,
+M-05,,browser,"Use the public site in mobile Safari (iOS)","Layout, language switch and menu work in Safari","Works in iPhone Safari; Firefox was not tested",PASS,2026-12-05,Observed by me,
+M-06,,manual,"Tester gives open feedback on clarity and translation","No confusing parts or translation errors","Tester said everything works well and found no typos",PASS,2026-12-05,Tester's verbal feedback,
+D-01,,deployed,"Open https://24b031978.freedev.app on a phone","Padlock shown, site loads over HTTPS","Padlock shown in the phone browser address bar",PASS,2026-12-05,docs/evidence/deployed/mobile-kk-https.png,
+D-02,AC-02,deployed,"On the public site switch to KK on a phone","Kazakh text and letters (ә, ғ, қ, ң, ө, ұ, ү, і) display correctly","Kazakh text displays correctly, including ә ғ қ ң ө ұ ү і",PASS,2026-12-05,docs/evidence/deployed/mobile-kk-https.png,
+D-03,,deployed,"Open a non-existent URL on the public site","Custom 404 page in the chosen language","Custom 404 page shown in Russian with language buttons",PASS,2026-12-05,docs/evidence/deployed/404-ru.png,
+D-04,AC-01,deployed,"Open the public site and select RU on desktop","Whole page in Russian","Page shown in Russian on desktop Safari",PASS,2026-12-05,docs/evidence/deployed/desktop-ru.png,
+D-05,AC-05,deployed,"Click both GitHub links (projects and contact) on the public site","GitHub profile opens in a new tab","Both links open the GitHub profile",PASS,2026-12-05,Checked by me,

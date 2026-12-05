@@ -1,5 +1,5 @@
 URL: https://24b031978.freedev.app
-Commit: v1.0 (__COMMIT_SHA__)
+Commit: v1.0
 Test credentials: not required (the site has no login)
 Known limitations:
 - Without JavaScript only the English fallback text is shown

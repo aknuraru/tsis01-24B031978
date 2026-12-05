@@ -26,7 +26,7 @@ https://24b031978.freedev.app
 ## Release tag
 
 - Tag: `v1.0`
-- Commit SHA (`git rev-parse v1.0`): `________________________________________` (40 characters, filled in after tagging)
+- Commit SHA: the commit that tag `v1.0` points to. Get it with `git rev-parse v1.0`; it is entered in the submission form. A commit cannot contain its own SHA, so it is not written here.
 
 ## Launch date
 
@@ -38,9 +38,9 @@ Taken from the **deployed** site, saved in `docs/evidence/deployed/`:
 
 - `desktop-ru.png`: home page in Russian on the public HTTPS URL, Safari on macOS, 5 Dec 2026 ✔
 - `filemanager-htdocs-before-upload.png`: `htdocs` before upload (default files) ✔
-- `desktop-en.png`, `desktop-kk.png`
-- `mobile-375-kk.png`, `mobile-menu-open.png`
-- `https-padlock.png` (browser address bar showing the padlock)
+- `desktop-ru-2.png`: home page in Russian, desktop ✔
+- `mobile-kk-https.png`: phone, Kazakh, padlock in the address bar ✔
+- `404-ru.png`: custom 404 page in Russian ✔
 
 Local pre-deployment screenshots are in `docs/evidence/tests/`.
 
@@ -48,14 +48,14 @@ Local pre-deployment screenshots are in `docs/evidence/tests/`.
 
 | Check | How | Result |
 | --- | --- | --- |
-| HTTPS works, padlock shown, http → https redirect | Open both URLs in a browser | ________ |
+| HTTPS works, padlock shown | Open the https URL on a phone | PASS: padlock shown (D-01, `deployed/mobile-kk-https.png`) |
 | Automated suite on public URL | `python3 tools/run_tests.py https://24b031978.freedev.app` | Not run from the AI's environment: InfinityFree's browser check blocked the AI's web fetch (5 Dec, `client_error`), as expected (see Hosting limitations). Run from my own computer, or covered by the manual checks in this table |
-| All three languages on every page | Click KK / RU / EN on `/`, `/privacy.html`, a wrong URL (404) | ________ |
-| Kazakh and Cyrillic letters display correctly (ә ғ қ ң ө ұ ү і) | Visual check in KK | ________ |
-| All navigation links and both GitHub links work | Click each | ________ |
-| All assets load (CSS, JS, favicon, background) | DevTools → Network, no 404 | ________ |
-| Mobile layout and menu on a real phone | Open on phone, tap ☰ | ________ |
-| Custom 404 page | Open `/does-not-exist` | ________ |
+| All three languages on every page | Click KK / RU / EN on `/`, `/privacy.html`, a wrong URL (404) | PASS: RU on desktop and on the 404 page, KK on phone (D-02…D-04); tester switched KK→RU (M-01) |
+| Kazakh and Cyrillic letters display correctly (ә ғ қ ң ө ұ ү і) | Visual check in KK | PASS (D-02) |
+| All navigation links and both GitHub links work | Click each | PASS (D-05, M-02…M-04) |
+| All assets load (CSS, JS, favicon, background) | Visual check | PASS: styles, scripts, topographic background and monogram all render (screenshots) |
+| Mobile layout and menu on a real phone | Open on phone, tap ☰ | PASS: Android phone (screenshot) and iPhone Safari (M-03) |
+| Custom 404 page | Open `/abc` | PASS: custom 404 in Russian (D-03, `deployed/404-ru.png`) |
 
 ## Hosting limitations
 

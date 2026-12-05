@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write docs/tests.csv from docs/evidence/tests/results.json plus the test
-definitions below. Manual and deployed-site rows are kept from the existing
-CSV (rows whose test_id starts with M- or D-). Usage: python3 tools/make_tests_csv.py"""
+definitions below, then appends manual (M-) and deployed-site (D-) results
+from docs/evidence/manual/manual_tests.csv. Usage: python3 tools/make_tests_csv.py"""
 import csv, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFS = [  # test_id, ac_id, category, steps, expected, fix
@@ -32,9 +32,10 @@ res = json.loads((ROOT/"docs/evidence/tests/results.json").read_text(encoding="u
 by_id = {r["test_id"]: r for r in res["results"]}
 date = res["meta"]["date"]
 out = ROOT/"docs/tests.csv"
-keep = []
-if out.exists():
-    keep = [r for r in csv.DictReader(out.open(encoding="utf-8")) if r["test_id"][:2] in ("M-", "D-")]
+# Manual and deployed-site results live in their own source file, so this
+# script never has to preserve hand-edited rows in its own output.
+manual_src = ROOT/"docs/evidence/manual/manual_tests.csv"
+keep = list(csv.DictReader(manual_src.open(encoding="utf-8"))) if manual_src.exists() else []
 fields = ["test_id","ac_id","category","steps","expected","actual","result","date","evidence","fix"]
 with out.open("w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
