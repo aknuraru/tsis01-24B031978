@@ -5,13 +5,13 @@ A personal website in Kazakh, Russian and English, built through a documented vi
 ## Student
 
 - Student ID: 24B031978
-- Name: __FULL_NAME__
+- Name: Ryskul Aknur
 - Group: Tue, 16 - 19
 - Programme: Information Systems, 3rd year, KBTU
 
 ## Links
 
-- Website (HTTPS): https://__SITE_HOST__
+- Website (HTTPS): https://24b031978.freedev.app
 - Repository: https://github.com/aknuraru/tsis01-24B031978
 - Release: tag `v1.0`
 - Vibe-coding platform: Claude (claude.ai), model Claude Opus 5.5
@@ -37,7 +37,7 @@ Run the automated tests (Python 3 and Playwright with Chromium):
 pip install playwright && python3 -m playwright install chromium
 python3 -m http.server 8765 --directory src &
 python3 tools/run_tests.py http://localhost:8765          # local
-python3 tools/run_tests.py https://__SITE_HOST__           # deployed site
+python3 tools/run_tests.py https://24b031978.freedev.app           # deployed site
 ```
 
 Results go to `docs/evidence/tests/results.json` with screenshots alongside.

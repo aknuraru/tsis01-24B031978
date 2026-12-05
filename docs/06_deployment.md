@@ -4,7 +4,7 @@
 
 | Platform | Use | URL | HTTPS |
 | --- | --- | --- | --- |
-| InfinityFree (free plan, free subdomain) | Website hosting | https://__SITE_HOST__ | Free SSL certificate issued in the InfinityFree client area and installed; forced in `.htaccess` |
+| InfinityFree (free plan, free subdomain) | Website hosting | https://24b031978.freedev.app | Free SSL certificate issued in the InfinityFree client area and installed; forced in `.htaccess` |
 | GitHub | Public source repository | https://github.com/aknuraru/tsis01-24B031978 | Yes (GitHub default) |
 | Claude (claude.ai) | Vibe-coding platform (AI assistant) | https://claude.ai | Yes |
 
@@ -21,7 +21,7 @@ No paid hosting or domain was bought.
 
 ## Public URL
 
-https://__SITE_HOST__
+https://24b031978.freedev.app
 
 ## Release tag
 
@@ -47,7 +47,7 @@ Local pre-deployment screenshots are in `docs/evidence/tests/`.
 | Check | How | Result |
 | --- | --- | --- |
 | HTTPS works, padlock shown, http → https redirect | Open both URLs in a browser | ________ |
-| Automated suite on public URL | `python3 tools/run_tests.py https://__SITE_HOST__` | ________ |
+| Automated suite on public URL | `python3 tools/run_tests.py https://24b031978.freedev.app` | ________ |
 | All three languages on every page | Click KK / RU / EN on `/`, `/privacy.html`, a wrong URL (404) | ________ |
 | Kazakh and Cyrillic letters display correctly (ә ғ қ ң ө ұ ү і) | Visual check in KK | ________ |
 | All navigation links and both GitHub links work | Click each | ________ |

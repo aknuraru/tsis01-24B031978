@@ -5,8 +5,8 @@
  * Text is inserted with textContent only, never as HTML.
  */
 window.PROFILE = {
-  name: "__FULL_NAME__",
-  initials: "__INITIALS__",
+  name: "Ryskul Aknur",
+  initials: "RA",
   github: "https://github.com/aknuraru"
 };
 

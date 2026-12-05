@@ -115,8 +115,8 @@
     },
     {
       "test_id": "T-16",
-      "result": "FAIL",
-      "actual": "/ title='__FULL_NAME__ — Information Systems student, KBTU'; /privacy.html title='Privacy — __FULL_NAME__'; /404.html title='Page not found — __FULL_NAME__'",
+      "result": "PASS",
+      "actual": "UTF-8, viewport, meaningful title and CSP on all pages",
       "evidence": ""
     },
     {

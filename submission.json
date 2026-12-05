@@ -1,12 +1,12 @@
 {
   "student_id": "24B031978",
-  "full_name": "__FULL_NAME__",
+  "full_name": "Ryskul Aknur",
   "group": "Tue, 16 - 19",
-  "site_url": "https://__SITE_HOST__",
+  "site_url": "https://24b031978.freedev.app",
   "repo_url": "https://github.com/aknuraru/tsis01-24B031978",
   "release_tag": "v1.0",
   "vibe_platform": "Claude (claude.ai), model Claude Opus 5.5",
-  "vibe_project_url": "__VIBE_PROJECT_URL__",
+  "vibe_project_url": "https://claude.ai",
   "languages": [
     "kk",
     "ru",

@@ -1,4 +1,4 @@
 Repository: https://github.com/aknuraru/tsis01-24B031978
-Vibe platform project: __VIBE_PROJECT_URL__
+Vibe platform project: https://claude.ai
 Vibe platform: Claude (claude.ai), model Claude Opus 5.5
 Release tag: v1.0

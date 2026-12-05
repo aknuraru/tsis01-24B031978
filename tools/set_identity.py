@@ -12,7 +12,10 @@ vibe = sys.argv[3] if len(sys.argv) > 3 else "https://claude.ai"
 repl = {"__FULL_NAME__": name, "__INITIALS__": initials, "__SITE_HOST__": host, "__VIBE_PROJECT_URL__": vibe}
 n = 0
 for f in ROOT.rglob("*"):
-    if ".git" in f.parts or "first-output" in f.parts or f.name == "set_identity.py" or not f.is_file():
+    rel = f.relative_to(ROOT).as_posix()
+    # Never rewrite recorded history: AI exchanges, test runs, initial prompt.
+    if (".git" in f.parts or not f.is_file() or rel.startswith(("ai/", "docs/evidence/"))
+            or f.name in {"set_identity.py", "make_tests_csv.py"}):
         continue
     if f.suffix not in {".html", ".js", ".md", ".json", ".txt", ".csv", ".mmd", ".py"}:
         continue
