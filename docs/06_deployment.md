@@ -14,8 +14,8 @@ No paid hosting or domain was bought.
 
 1. Create an InfinityFree account and a hosting account with a free subdomain (for example `24b031978.<extension>`).
 2. In the client area, open **SSL Certificates** and request the free certificate for the subdomain. Wait until it shows "Active", then install it on the hosting account. (InfinityFree subdomains on some extensions get SSL automatically. Check the "SSL" status.)
-3. Open **File Manager** → `htdocs/`. Delete the default `index2.html` file.
-4. Upload **the contents** of `src/`: `index.html`, `privacy.html`, `404.html`, `robots.txt`, `.htaccess` and the `assets/` folder. The `.htaccess` file is hidden; make sure it was uploaded.
+3. Open **File Manager** (filemanager.ai) → `htdocs/`. Delete the default `index2.html` and the placeholder file. I used File Manager because the InfinityFree control panel (cpanel.infinityfree.com) was reported as unreachable on the status banner that day.
+4. Upload the contents of `src/` with **Upload & Unzip** (`upload-to-htdocs.zip`): `index.html`, `privacy.html`, `404.html`, `robots.txt`, `.htaccess` and the `assets/` folder. The `.htaccess` file is hidden; make sure it was uploaded.
 5. Wait a few minutes (InfinityFree caches), then open `http://` and `https://` versions of the URL and confirm that the `http://` version redirects to `https://`.
 6. Run the checks below and record results.
 
@@ -30,13 +30,15 @@ https://24b031978.freedev.app
 
 ## Launch date
 
-________ December 2026
+5 December 2026 (first public version online at about 13:25, UTC+5)
 
 ## Screenshots
 
 Taken from the **deployed** site, saved in `docs/evidence/deployed/`:
 
-- `desktop-en.png`, `desktop-ru.png`, `desktop-kk.png`
+- `desktop-ru.png`: home page in Russian on the public HTTPS URL, Safari on macOS, 5 Dec 2026 ✔
+- `filemanager-htdocs-before-upload.png`: `htdocs` before upload (default files) ✔
+- `desktop-en.png`, `desktop-kk.png`
 - `mobile-375-kk.png`, `mobile-menu-open.png`
 - `https-padlock.png` (browser address bar showing the padlock)
 
@@ -47,7 +49,7 @@ Local pre-deployment screenshots are in `docs/evidence/tests/`.
 | Check | How | Result |
 | --- | --- | --- |
 | HTTPS works, padlock shown, http → https redirect | Open both URLs in a browser | ________ |
-| Automated suite on public URL | `python3 tools/run_tests.py https://24b031978.freedev.app` | ________ |
+| Automated suite on public URL | `python3 tools/run_tests.py https://24b031978.freedev.app` | Not run from the AI's environment: InfinityFree's browser check blocked the AI's web fetch (5 Dec, `client_error`), as expected (see Hosting limitations). Run from my own computer, or covered by the manual checks in this table |
 | All three languages on every page | Click KK / RU / EN on `/`, `/privacy.html`, a wrong URL (404) | ________ |
 | Kazakh and Cyrillic letters display correctly (ә ғ қ ң ө ұ ү і) | Visual check in KK | ________ |
 | All navigation links and both GitHub links work | Click each | ________ |
@@ -57,7 +59,7 @@ Local pre-deployment screenshots are in `docs/evidence/tests/`.
 
 ## Hosting limitations
 
-- InfinityFree runs a browser-check (JavaScript/cookie test) on first visits. It can block simple scrapers and `curl`, but real browsers pass it.
+- InfinityFree runs a browser-check (JavaScript/cookie test) on first visits. It can block simple scrapers and `curl`, but real browsers pass it. Confirmed on 5 Dec 2026: the AI's web-fetch tool got `client_error`, while Safari loaded the site normally.
 - The free plan has daily limits on hits and CPU. The site is static and small, so it should stay well under them.
 - Changes can take a few minutes to appear because of caching.
 - `mod_headers` support on the free plan is not guaranteed. The security headers in `.htaccess` sit inside `<IfModule>`, so the site works either way, and the CSP is also set with a `<meta>` tag.
