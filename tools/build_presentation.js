@@ -102,7 +102,7 @@ steps.forEach(([n, h, d], i) => {
 });
 s.addText("Two iterations: (1) content and structure · (2) quality, accessibility and security",
   T({ x: 0.5, y: 4.45, w: 9, h: 0.4, fontSize: 14, italic: true, color: TEAL }));
-s.addNotes("Walk through the timeline. Mention the supervision checkpoints after each stage.");
+s.addNotes("Walk through the timeline. No teacher checkpoints were held before submission; feedback came from tests, the AI review and a manual tester.");
 
 // 4. Key features with screenshots
 pres.addSection({ title: "Key features" });

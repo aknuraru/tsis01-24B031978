@@ -1,38 +1,25 @@
 # Supervision checkpoints
 
-For each checkpoint: what I presented, the teacher's feedback (in the teacher's words or a close summary) and what I changed as a result. Only real checkpoints are recorded. If a checkpoint did not happen, it is marked "Not held" with the reason.
+Only real checkpoints are recorded here. None of the teacher supervision checkpoints took place before submission. The project was planned, built, tested and deployed in one working session on 5 December 2026, so I had no work-in-progress meeting with the teacher. Nothing below is invented.
 
-## 01 Requirements
+| # | Checkpoint | Status | Date | Teacher feedback | Changes made |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Requirements approval (scope, public/private content, stories, criteria, backlog) | Not held | — | — | — |
+| 02 | Design approval (sitemap, wireframes, UML, architecture, multilingual plan) | Not held | — | — | — |
+| 03 | Prototype review (first deployed or local version, repository structure, risks) | Not held | — | — | — |
+| 04 | Quality review (traceability, tests, defects, agentic review, corrections) | Not held | — | — | — |
+| 05 | Launch review (public URL, final evidence, reflection, short demonstration) | Pending: takes place after submission | — | — | — |
 
-- Date: ________
-- Presented: scope and exclusions, public/private classification (`02_content_privacy.md`), user stories US-01…US-09 with acceptance criteria, prioritised backlog (`01_requirements.md`, `requirements.csv`).
-- Teacher feedback: ________
-- Changes made: ________
+## What replaced the missing teacher feedback
 
-## 02 Design
+Without checkpoints, I used other feedback loops. They are recorded with evidence but do **not** count as teacher checkpoints:
 
-- Date: ________
-- Presented: sitemap, desktop and mobile wireframes, sequence / use-case / component diagrams, architecture, language-switching plan (`03_design.md`, `diagrams/`).
-- Teacher feedback: ________
-- Changes made: ________
+- **Instead of requirements and design approval:** the requirements and design were written before any code. They are checked against the assignment slides and the submission guide (`01_requirements.md`, `03_design.md`).
+- **Instead of a prototype review:** the first AI output was saved and tested automatically (run 1: 18/19 PASS, `evidence/tests/run1/`).
+- **Instead of a quality review:** an independent AI review agent produced 14 findings, which led to 17 decisions (`05_ai_review.md`). A manual test with another person found no defects (`04_testing.md`).
+- **Instead of a launch review:** deployed-site checks D-01…D-05 (`06_deployment.md`).
 
-## 03 Prototype
+## Launch review (to be completed at the demonstration)
 
-- Date: ________
-- Presented: first AI-generated version (commit `41393b5`, `evidence/first-output/`), repository structure, risks RK-01…RK-06.
-- Teacher feedback: ________
-- Changes made: ________
-
-## 04 Quality
-
-- Date: ________
-- Presented: traceability (`requirements.csv` → `tests.csv`), automated test run, manual test with another person, agentic review results and corrections (`04_testing.md`, `05_ai_review.md`).
-- Teacher feedback: ________
-- Changes made: ________
-
-## 05 Launch
-
-- Date: ________
-- Presented: public HTTPS URL, tag `v1.0`, deployment evidence (`06_deployment.md`), reflection, short live demo.
-- Teacher feedback: ________
-- Changes made: ________
+- Presented: public HTTPS URL https://24b031978.freedev.app, tag `v1.0`, deployment evidence, reflection, live demo of language switching on desktop and phone.
+- Teacher feedback and any changes will be recorded after the demonstration if a new release is allowed.

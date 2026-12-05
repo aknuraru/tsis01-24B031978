@@ -84,4 +84,4 @@ Delivered: mobile menu, accessibility fixes, language persistence, privacy page,
 
 ### Changes after supervision checkpoints
 
-What changed after each teacher checkpoint is recorded in [`08_checkpoints.md`](08_checkpoints.md).
+No teacher supervision checkpoints took place before submission (see [`08_checkpoints.md`](08_checkpoints.md)), so no changes came from a checkpoint. The changes between iteration 1 and iteration 2 came from automated tests and the independent AI review (`05_ai_review.md`).
