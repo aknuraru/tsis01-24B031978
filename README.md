@@ -58,13 +58,16 @@ src/                 website, exactly as uploaded to htdocs/
   assets/js/i18n.js      language switching
   assets/js/main.js      menu, animations
   assets/img/            favicon.svg, topo.svg (original)
-tools/run_tests.py   automated browser tests
-tools/build_submission.py  builds submission/*.pdf and .pptx from the docs
+tools/run_tests.py           automated browser tests
+tools/make_tests_csv.py      writes docs/tests.csv from test results
+tools/sync_fallback.py       copies English text into the HTML no-JS fallback
+tools/build_submission.py    builds submission/01_Report.pdf and 03_AI_Evidence.pdf
+tools/build_presentation.js  builds submission/05_presentation.pptx
 docs/                requirements, design, tests, review, deployment, reflection
   requirements.csv, tests.csv
   diagrams/          Mermaid sources (.mmd), wireframes (.svg), renders (.png)
   evidence/          initial prompt, first output, test screenshots
-ai/                  exchange-01.md … exchange-07.md (AI exchanges)
+ai/                  exchange-01.md … exchange-06.md (AI exchanges)
 submission/          01_Report.pdf, 02_Source.txt, 03_AI_Evidence.pdf, 04_Demo.txt, 05_presentation.pptx
 ```
 

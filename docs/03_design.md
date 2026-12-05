@@ -105,3 +105,29 @@ No third-party code, CSS frameworks, icon sets or fonts are used. All code was w
 | Force-HTTPS `.htaccess` rules | Common Apache `mod_rewrite` pattern documented by InfinityFree | Configuration pattern, no license required |
 
 See `LICENSES.md`.
+
+## Three-language experience (T5)
+
+| Requirement | How it is met | Evidence |
+| --- | --- | --- |
+| Complete kk / ru / en versions of all content, navigation, buttons, messages and metadata | 92 keys per language in `content.js`, covering text, nav labels, button and menu `aria-label`s, page titles and meta descriptions of all 3 pages, and the 404 message. There are no forms, so there are no validation messages | T-13 (same 92 keys, none empty, none left in English), T-01…T-03 |
+| Switch from every main page without getting lost | KK / RU / EN buttons are always visible in the header of `index.html`, `privacy.html` and `404.html`, outside the mobile menu. Switching keeps the scroll position and section. Links to other pages carry `?lang=` | T-02, T-11 |
+| Consistent structure and terminology | One HTML structure for all languages. Nav labels use the same term as section titles (review R-04) | T-13, `05_ai_review.md` |
+| Correct page language and UTF-8 | `<meta charset="utf-8">`, `.htaccess AddDefaultCharset UTF-8`, `<html lang>` set to kk/ru/en | T-01…T-03, T-16, T-19 |
+| Kazakh and Cyrillic characters correct | Real Kazakh letters (ә ғ қ ң ө ұ ү һ і) in Cyrillic, rendered with system fonts that include them | T-19; checked again on the deployed site |
+| Human review of translations | I wrote the Kazakh and Russian versions with AI help, then reviewed them. The review agent found 3 language problems (R-03, R-04, R-09), which I fixed. Russian avoids gendered past-tense verbs about me | `05_ai_review.md` |
+
+Glossary used across languages:
+
+| en | ru | kk |
+| --- | --- | --- |
+| About | Обо мне | Мен туралы |
+| Education | Образование | Білім |
+| Subjects | Предметы | Пәндер |
+| Achievements | Достижения | Жетістіктер |
+| Projects | Проекты | Жобалар |
+| Plans | Планы | Жоспарлар |
+| Contact | Контакты | Байланыс |
+| Privacy | Конфиденциальность | Құпиялылық |
+| Information Systems | Информационные системы | Ақпараттық жүйелер |
+| KBTU | КБТУ | ҚБТУ |

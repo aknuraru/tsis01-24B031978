@@ -1,17 +1,23 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B031978",
+  "full_name": "__FULL_NAME__",
+  "group": "Tue, 16 - 19",
+  "site_url": "https://__SITE_HOST__",
+  "repo_url": "https://github.com/aknuraru/tsis01-24B031978",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude (claude.ai), model Claude Opus 5.5",
+  "vibe_project_url": "__VIBE_PROJECT_URL__",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Without JavaScript only the English fallback text is shown",
+    "Automated tests run in Chromium only; Firefox and Safari are checked manually",
+    "Two project cards link to the GitHub profile, not to project repositories",
+    "Security headers depend on InfinityFree Apache modules; CSP also set via meta tag",
+    "InfinityFree bot-check page may block simple non-browser tools and sets a technical cookie"
+  ]
 }

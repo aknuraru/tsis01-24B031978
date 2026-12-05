@@ -15,7 +15,10 @@ Instructions for any AI coding agent working in this repository.
 ```bash
 python3 -m http.server 8765 --directory src          # run locally
 python3 tools/run_tests.py http://localhost:8765      # run all automated tests (must be 100% PASS)
-python3 tools/build_submission.py                     # rebuild submission/*.pdf and .pptx after docs change
+python3 tools/sync_fallback.py                        # after editing content.js
+python3 tools/make_tests_csv.py                       # after a test run
+python3 tools/build_submission.py                     # rebuild submission PDFs after docs change
+node tools/build_presentation.js                      # rebuild the presentation
 npx eslint src/assets/js                              # optional JS lint
 ```
 

@@ -61,7 +61,7 @@ No information or photographs about any other person are published, so no permis
 | Copyright | Using a template, stock photo, icon set or font without a license | Everything visual is original; no third-party assets; `LICENSES.md` lists each item |
 | False claims | AI invents awards, technologies or dates I never had (e.g. "1st place", "used Kubernetes") | AI was told to use only my facts; I checked every sentence; unknown details (olympiad level, project stacks, graduation year) were deliberately left out |
 | Bias in generated text | AI writes boastful or stereotyped text, or a weaker Kazakh version than English | Neutral, factual tone; the three versions have the same facts and the same structure; I reviewed kk and ru myself |
-| Account security | Losing GitHub or InfinityFree account leads to defaced site or leaked data | Unique passwords and 2FA on GitHub; hosting credentials never committed; `.gitignore` blocks `.env` and FTP config files; source backed up in GitHub and a local copy |
+| Account security | Losing GitHub or InfinityFree account leads to defaced site or leaked data | Rule: unique passwords for GitHub and InfinityFree and two-factor authentication on GitHub; hosting credentials never committed; `.gitignore` blocks `.env` and FTP config files; source backed up in GitHub and a local copy |
 
 ## Contact method
 

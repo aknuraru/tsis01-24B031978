@@ -124,7 +124,7 @@ def build_report():
     parts.append(section("4. Software design and UML (T3)", d))
     parts.append(section("5. Implementation (T4)", md("../docs/evidence/initial-prompt.md") +
                          "<h2>First usable output</h2>" + img("docs/evidence/first-output-desktop-en.png", "half")))
-    parts.append(section("6. Three-language experience (T5)", md("05_languages.md")))
+    parts.append('<h1>6. Three-language experience (T5)</h1><p>See section "Three-language experience (T5)" at the end of chapter 4, and tests T-01, T-02, T-03, T-11, T-13, T-19 in chapter 8.</p>' + img("docs/evidence/tests/t01-ru.png", "half") + " " + img("docs/evidence/tests/t19-kazakh.png", "half"))
     parts.append(section("7. Testing, security and quality (T6)", md("04_testing.md")))
     parts.append("<h1>8. Traceability and test results</h1><p>Source: <code>docs/tests.csv</code>. "
                  "Each acceptance criterion AC-01…AC-12 maps to at least one test.</p>" +

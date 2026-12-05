@@ -1,11 +1,13 @@
 ---
 id: 4
 date:
-tool:
-model:
-stage: debugging
+tool: Claude (claude.ai, agent mode)
+model: Claude Opus 5.5
+stage: testing
 ---
 ## Prompt summary
+
+NOT YET RECORDED. This slot is for the next real exchange at the "testing" stage. It will be filled with the exact prompt and the complete response from a real conversation, never written after the fact.
 
 ## Exact prompt
 
@@ -18,4 +20,3 @@ stage: debugging
 ## Changes made
 
 ## Verification sources
-

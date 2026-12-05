@@ -1,4 +1,9 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
+URL: https://__SITE_HOST__
+Commit: v1.0 (__COMMIT_SHA__)
+Test credentials: not required (the site has no login)
 Known limitations:
+- Without JavaScript only the English fallback text is shown
+- Automated tests run in Chromium only; Firefox and Safari are checked manually
+- Two project cards link to the GitHub profile, not to project repositories
+- Security headers depend on InfinityFree Apache modules; CSP also set via meta tag
+- InfinityFree bot-check page may block simple non-browser tools and sets a technical cookie
