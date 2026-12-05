@@ -1,0 +1,23 @@
+%% Sequence diagram - switching the language
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (HTML page)
+    participant I as i18n.js
+    participant C as content.js
+    participant S as localStorage
+    V->>B: Open https://<site>/ (optionally ?lang=ru)
+    B->>I: DOMContentLoaded -> init()
+    I->>I: pickLanguage(): ?lang param, else saved, else browser language, else en
+    I->>S: getItem("site-lang") (in try/catch)
+    S-->>I: "ru" or null
+    I->>C: CONTENT[lang]
+    C-->>I: strings for kk / ru / en
+    I->>B: fill every [data-i18n] element, title, meta description
+    I->>B: set <html lang>, aria-pressed on lang buttons
+    V->>B: Click button data-testid="lang-kk"
+    B->>I: click handler -> setLanguage("kk")
+    I->>C: CONTENT.kk
+    I->>B: re-render text, <html lang="kk">, update URL (?lang=kk)
+    I->>S: setItem("site-lang", "kk")
+    B-->>V: Page shown in Kazakh, scroll position kept

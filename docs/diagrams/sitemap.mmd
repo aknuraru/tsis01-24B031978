@@ -1,0 +1,18 @@
+%% Sitemap - TSIS 01 personal website
+flowchart TD
+    root["/ (index.html)<br/>Home - one page, 8 sections"]
+    root --> intro["#intro<br/>Introduction"]
+    root --> edu["#education<br/>KBTU, Lyceum No. 172"]
+    root --> sub["#subjects<br/>Completed subjects"]
+    root --> act["#activities<br/>Achievements, hobbies"]
+    root --> proj["#projects<br/>Projects"]
+    root --> plans["#plans<br/>Future plans"]
+    root --> contact["#contact<br/>GitHub link"]
+    root --> priv["#privacy<br/>Short privacy statement"]
+    priv --> privpage["/privacy.html<br/>Full privacy page"]
+    root -.-> notfound["/404.html<br/>Not found page"]
+    proj -.->|external, new tab| gh(["github.com/aknuraru"])
+    contact -.->|external, new tab| gh
+    lang{{"Language switcher KK / RU / EN<br/>on every page"}} -.-> root
+    lang -.-> privpage
+    lang -.-> notfound

@@ -1,0 +1,58 @@
+%% Component / class diagram - static site structure
+classDiagram
+    direction LR
+    class IndexPage {
+      <<HTML page>>
+      header: brand, nav, lang buttons, menu button
+      main: 8 x section[data-section]
+      footer
+    }
+    class PrivacyPage {
+      <<HTML page>>
+      privacy statement sections
+    }
+    class NotFoundPage {
+      <<HTML page>>
+      404 message, link home
+    }
+    class StyleSheet {
+      <<CSS: assets/css/style.css>>
+      design tokens (custom properties)
+      layout, components, media queries
+      prefers-reduced-motion
+    }
+    class Content {
+      <<JS module: assets/js/content.js>>
+      +CONTENT: kk, ru, en dictionaries
+      +LANGS: ["kk","ru","en"]
+    }
+    class I18n {
+      <<JS: assets/js/i18n.js>>
+      +init()
+      +pickLanguage() string
+      +setLanguage(code)
+      -render(code)
+      -save(code)
+    }
+    class UI {
+      <<JS: assets/js/main.js>>
+      +initMenu()
+      +initReveal()
+      +initYear()
+    }
+    class Htaccess {
+      <<Apache config: .htaccess>>
+      force HTTPS
+      security headers
+      ErrorDocument 404
+    }
+    IndexPage ..> StyleSheet : link
+    PrivacyPage ..> StyleSheet : link
+    NotFoundPage ..> StyleSheet : link
+    IndexPage ..> I18n : script
+    PrivacyPage ..> I18n : script
+    NotFoundPage ..> I18n : script
+    IndexPage ..> UI : script
+    PrivacyPage ..> UI : script
+    I18n --> Content : reads
+    Htaccess ..> NotFoundPage : serves on 404

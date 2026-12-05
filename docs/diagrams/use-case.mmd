@@ -1,0 +1,20 @@
+%% Use-case diagram (drawn as a flowchart) - main visitor goals
+flowchart LR
+    visitor(("Visitor"))
+    mobile(("Mobile visitor"))
+    kb(("Keyboard /<br/>screen-reader user"))
+    subgraph site["Personal website"]
+      uc1(["Switch language KK/RU/EN"])
+      uc2(["Read intro and education"])
+      uc3(["Browse subjects, activities, plans"])
+      uc4(["Open a project on GitHub"])
+      uc5(["Contact via GitHub"])
+      uc6(["Read privacy statement"])
+      uc7(["Open / close mobile menu"])
+      uc8(["Skip to main content"])
+    end
+    visitor --- uc1 & uc2 & uc3 & uc4 & uc5 & uc6
+    mobile --- uc7
+    mobile -.->|is a| visitor
+    kb --- uc8
+    kb -.->|is a| visitor
