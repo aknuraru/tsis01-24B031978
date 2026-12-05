@@ -32,19 +32,19 @@ src/
 ├── robots.txt
 └── assets/
     ├── css/style.css   design tokens, layout, components, media queries
-    ├── img/favicon.svg
+    ├── img/favicon.svg, topo.svg (original background contours)
     └── js/
         ├── content.js  ALL translatable text: CONTENT.kk / .ru / .en
         ├── i18n.js     language selection, rendering, persistence
-        └── main.js     mobile menu, scroll reveal, footer year
+        └── main.js     profile fields, mobile menu, scroll reveal, active nav link, footer year
 ```
 
 Each page has a `<header>` (brand, navigation, language buttons, menu button), a `<main id="main">` and a `<footer>`. Every block that holds text has a `data-i18n="key"` attribute. The English text is also written in the HTML, so the page is still readable if JavaScript fails.
 
 ## Navigation
 
-- Desktop (≥ 760 px): horizontal anchor navigation in a sticky header. The current section is highlighted while scrolling.
-- Mobile (< 760 px): the navigation is hidden behind a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). It closes after a link is chosen, when Escape is pressed, or when the button is pressed again.
+- Desktop (> 860 px): horizontal anchor navigation in a sticky header. The current section is highlighted while scrolling.
+- Mobile (≤ 860 px): the navigation is hidden behind a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). It closes after a link is chosen, when Escape is pressed, or when the button is pressed again.
 - The language buttons are **outside** the menu, so they are always visible and reachable in one tap on every page.
 - A "Skip to content" link is the first focusable element.
 - `privacy.html` and `404.html` have the same header and link back to the home page.
@@ -54,9 +54,9 @@ Each page has a `<header>` (brand, navigation, language buttons, menu button), a
 See the sequence diagram. In short:
 
 1. `i18n.js` picks a language in this order: `?lang=` URL parameter → saved choice in `localStorage` → browser language (`kk`/`ru`) → `en`.
-2. It fills every `[data-i18n]` element from `CONTENT[lang]` with `textContent`. HTML is never injected, so there is no XSS risk. It also translates `[data-i18n-attr]` attributes (`aria-label`, `alt`, `content`), the `<title>` and the meta description.
+2. It fills every `[data-i18n]` element from `CONTENT[lang]` with `textContent`. HTML is never injected, so there is no XSS risk. It also translates `[data-i18n-attr]` attributes (currently `aria-label`, any attribute is supported), the `<title>` and the meta description.
 3. It sets `<html lang>` to `kk`, `ru` or `en`, and sets `aria-pressed="true"` on the active button.
-4. It saves the choice in `localStorage` (inside `try/catch`, because storage may be blocked) and updates the URL with `history.replaceState`, so the scroll position is kept and the link can be shared.
+4. It rewrites links marked `data-keep-lang` so that other pages open in the same language. It saves the choice in `localStorage` (inside `try/catch`, because storage may be blocked) and updates the URL with `history.replaceState`, so the scroll position is kept and the link can be shared.
 
 ## Storage
 
@@ -79,7 +79,7 @@ See the sequence diagram. In short:
 
 ### DD-02 — Plain HTML/CSS/JS vs. a framework (React/Angular) or a CSS framework (Bootstrap/Tailwind)
 
-I know Angular from Web Development, but a framework adds a build step, about 100+ KB of JavaScript and dependencies to audit, all for a mostly static page. Plain files upload directly to InfinityFree, load fast (< 60 KB total) and have no third-party license or supply-chain risk.
+I know Angular from Web Development, but a framework adds a build step, about 100+ KB of JavaScript and dependencies to audit, all for a mostly static page. Plain files upload directly to InfinityFree, load fast (about 72 KB total for the home page with CSS, JS and images, before compression) and have no third-party license or supply-chain risk.
 
 **Trade-off accepted:** more hand-written CSS (I write my own grid and components) and no ready-made components.
 

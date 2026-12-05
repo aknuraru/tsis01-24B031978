@@ -25,7 +25,7 @@ In scope (release v1.0):
 
 - A static personal website: home page with all eight content blocks (intro, education, subjects, activities, projects, plans, contact, privacy), a separate privacy page and a 404 page.
 - Full Kazakh, Russian and English versions of all content, navigation, buttons, page titles and meta descriptions.
-- Responsive layout (mobile menu below 760 px), keyboard accessibility, reduced-motion support.
+- Responsive layout (mobile menu at 860 px and below), keyboard accessibility, reduced-motion support.
 - Deployment to InfinityFree on a free subdomain over HTTPS.
 
 ## Constraints
