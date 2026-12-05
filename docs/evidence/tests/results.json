@@ -56,7 +56,7 @@
     {
       "test_id": "T-09",
       "result": "PASS",
-      "actual": "first Tab -> .skip-link (visible=True); Enter -> focus #main",
+      "actual": "/: Tab->.skip-link, Enter->#main, same page=True; /privacy.html: Tab->.skip-link, Enter->#main, same page=True; /404.html: Tab->.skip-link, Enter->#main, same page=True",
       "evidence": "docs/evidence/tests/t09-skip-link.png"
     },
     {
@@ -68,7 +68,25 @@
     {
       "test_id": "T-13",
       "result": "PASS",
-      "actual": "91 keys x 3 languages, missing/extra=0, identical-to-English=0",
+      "actual": "92 keys x 3 languages, missing/extra=0, identical-to-English=0",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-21",
+      "result": "PASS",
+      "actual": "HTML fallback matches CONTENT.en for every data-i18n element on 3 pages",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-22",
+      "result": "PASS",
+      "actual": "kk menu aria-label='Мәзірді ашу'; ru 404 description='Такой страницы нет, или она была перемещена.'",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-23",
+      "result": "PASS",
+      "actual": "3 distinct link name+description pairs: ['My GitHub profile (opens in a new tab) | KBTU Movie Tracker', 'My GitHub profile (opens in a new tab) | End-to-end data engineering pipeline', 'Open on GitHub (opens in a new tab) | This website']",
       "evidence": ""
     },
     {
@@ -92,7 +110,7 @@
     {
       "test_id": "T-14",
       "result": "PASS",
-      "actual": "21 internal links checked, broken=0, failed requests=0, console errors=0, http:// URLs in source=0",
+      "actual": "19 internal links checked, broken=0, failed requests=0, console errors=0, http:// URLs in source=0",
       "evidence": ""
     },
     {

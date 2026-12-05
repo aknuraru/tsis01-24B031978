@@ -1,0 +1,10 @@
+
+/home/claude/tsis01-24B031978/src/assets/js/i18n.js
+   22:14  error  'e' is defined but never used  no-unused-vars
+   30:14  error  'e' is defined but never used  no-unused-vars
+   39:14  error  'e' is defined but never used  no-unused-vars
+  105:14  error  'e' is defined but never used  no-unused-vars
+  133:16  error  'e' is defined but never used  no-unused-vars
+
+✖ 5 problems (5 errors, 0 warnings)
+

@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "base_url": "http://localhost:8765",
+    "date": "2026-12-05",
+    "browser": "Chromium (Playwright)"
+  },
+  "results": [
+    {
+      "test_id": "T-01",
+      "result": "PASS",
+      "actual": "html lang=ru; untranslated keys=0; title in Russian=True",
+      "evidence": "docs/evidence/tests/t01-ru.png"
+    },
+    {
+      "test_id": "T-02",
+      "result": "PASS",
+      "actual": "all 3 pages Kazakh, lang=kk",
+      "evidence": "docs/evidence/tests/t02-kk-404.png"
+    },
+    {
+      "test_id": "T-03",
+      "result": "PASS",
+      "actual": "html lang=en; untranslated keys=0",
+      "evidence": "docs/evidence/tests/t03-en.png"
+    },
+    {
+      "test_id": "T-04",
+      "result": "PASS",
+      "actual": "KBTU, major, year, Lyceum 172 present in kk/ru/en",
+      "evidence": "docs/evidence/tests/t04-education.png"
+    },
+    {
+      "test_id": "T-05",
+      "result": "PASS",
+      "actual": "3 links, all https GitHub, target=_blank, rel=noopener",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-12",
+      "result": "PASS",
+      "actual": "4 subject cards; plans text shown=True",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-08",
+      "result": "PASS",
+      "actual": "contact link=https://github.com/aknuraru; phone/address found=none",
+      "evidence": "docs/evidence/tests/t08-contact.png"
+    },
+    {
+      "test_id": "T-11",
+      "result": "PASS",
+      "actual": "after reload lang=ru; on privacy.html lang=ru",
+      "evidence": "docs/evidence/tests/t11-privacy-ru.png"
+    },
+    {
+      "test_id": "T-09",
+      "result": "PASS",
+      "actual": "/: Tab->.skip-link, Enter->#main, same page=True; /privacy.html: Tab->.skip-link, Enter->#main, same page=True; /404.html: Tab->.skip-link, Enter->#main, same page=True",
+      "evidence": "docs/evidence/tests/t09-skip-link.png"
+    },
+    {
+      "test_id": "T-10",
+      "result": "PASS",
+      "actual": "0 issues on 9 page/language combinations",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-13",
+      "result": "PASS",
+      "actual": "92 keys x 3 languages, missing/extra=0, identical-to-English=0",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-21",
+      "result": "PASS",
+      "actual": "HTML fallback matches CONTENT.en for every data-i18n element on 3 pages",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-22",
+      "result": "PASS",
+      "actual": "kk menu aria-label='Мәзірді ашу'; ru 404 description='Такой страницы нет, или она была перемещена.'",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-23",
+      "result": "PASS",
+      "actual": "3 distinct link name+description pairs: ['My GitHub profile (opens in a new tab) | KBTU Movie Tracker', 'My GitHub profile (opens in a new tab) | End-to-end data engineering pipeline', 'Open on GitHub (opens in a new tab) | This website']",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-06",
+      "result": "PASS",
+      "actual": "menu visible; links hidden before; after tap aria-expanded=true, links visible=True, label='Закрыть меню'; closes after link tap=True",
+      "evidence": "docs/evidence/tests/t06-mobile-menu-open.png"
+    },
+    {
+      "test_id": "T-17",
+      "result": "PASS",
+      "actual": "Escape closes menu and returns focus to the menu button",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-07",
+      "result": "PASS",
+      "actual": "scrollWidth <= viewport on 18 page/language/width combinations",
+      "evidence": "docs/evidence/tests/t07-mobile-kk.png"
+    },
+    {
+      "test_id": "T-14",
+      "result": "PASS",
+      "actual": "19 internal links checked, broken=0, failed requests=0, console errors=0, http:// URLs in source=0",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-16",
+      "result": "FAIL",
+      "actual": "/ title='__FULL_NAME__ — Information Systems student, KBTU'; /privacy.html title='Privacy — __FULL_NAME__'; /404.html title='Page not found — __FULL_NAME__'",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-18",
+      "result": "PASS",
+      "actual": "localStorage blocked: switching still works (lang=kk), page errors=0",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-19",
+      "result": "PASS",
+      "actual": "Kazakh letters present: әғқңөұүі (8/9); all have glyph width > 0",
+      "evidence": "docs/evidence/tests/t19-kazakh.png"
+    },
+    {
+      "test_id": "T-20",
+      "result": "PASS",
+      "actual": "with JavaScript off, English content and all 8 sections are readable",
+      "evidence": ""
+    }
+  ]
+}

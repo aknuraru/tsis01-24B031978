@@ -167,15 +167,20 @@ def run():
         record("T-11", after_reload == "ru" and other_page == "ru",
                f"after reload lang={after_reload}; on privacy.html lang={other_page}", shot(pg, "t11-privacy-ru"))
 
-        # ---- T-09 AC-09: skip link ----
-        pg.goto(BASE + "/?lang=en"); pg.keyboard.press("Tab")
-        first = pg.evaluate("document.activeElement.className")
-        visible = pg.evaluate("document.activeElement.getBoundingClientRect().top >= 0")
-        sk = shot(pg, "t09-skip-link")
-        pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
-        focus = pg.evaluate("document.activeElement.id")
-        record("T-09", first == "skip-link" and visible and focus == "main",
-               f"first Tab -> .{first} (visible={visible}); Enter -> focus #{focus}", sk)
+        # ---- T-09 AC-09: skip link on every page (extended after review R-01) ----
+        skip = []
+        sk = ""
+        for path in PAGES:
+            pg.goto(BASE + path + "?lang=en"); pg.keyboard.press("Tab")
+            first = pg.evaluate("document.activeElement.className")
+            visible = pg.evaluate("document.activeElement.getBoundingClientRect().top >= 0")
+            if path == "/": sk = shot(pg, "t09-skip-link")
+            url_before = pg.url
+            pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
+            focus = pg.evaluate("document.activeElement.id")
+            same_page = pg.url.split("#")[0] == url_before.split("#")[0]
+            skip.append((path, first == "skip-link" and visible and focus == "main" and same_page, f"{path}: Tab->.{first}, Enter->#{focus}, same page={same_page}"))
+        record("T-09", all(o for _, o, _ in skip), "; ".join(t for _, _, t in skip), sk)
 
         # ---- T-10 AC-10: automated accessibility checks ----
         issues = []
@@ -193,9 +198,37 @@ def run():
           ['kk','ru'].forEach(l => Object.keys(CONTENT[l]).forEach(k => { if (!(k in CONTENT.en)) out.push(l + ':' + k + ' extra'); }));
           return [en.length, out]; }""")
         same = pg.evaluate("""() => Object.keys(CONTENT.en).filter(k => ['kk','ru'].some(l => CONTENT[l][k] === CONTENT.en[k]))""")
-        allowed = {"proj.movie.name", "proj.site.tag", "sub.devops.name", "contact.github"}
+        allowed = {"proj.movie.name", "proj.site.tag", "sub.devops.name", "contact.github"}  # proper names / tech terms
         same = [s for s in same if s not in allowed]
+        comp_en = dict_for(pg, "en"); comp_kk = dict_for(pg, "kk"); comp_ru = dict_for(pg, "ru")
+        prof_name = pg.evaluate("PROFILE.name")
         record("T-13", not comp[1] and not same, f"{comp[0]} keys x 3 languages, missing/extra={len(comp[1])}, identical-to-English={same or 0}")
+
+        # ---- T-21: HTML fallback text equals English content (review R-12) ----
+        drift = []
+        ctxn = browser.new_context(java_script_enabled=False, **desk); pgn = ctxn.new_page()
+        for path in PAGES:
+            pgn.goto(BASE + path)
+            pairs = pgn.eval_on_selector_all("[data-i18n]", "els => els.map(e => [e.getAttribute('data-i18n'), e.textContent.trim()])")
+            for key, text in pairs:
+                want = comp_en.get(key, "").replace("{name}", prof_name).strip()
+                if text != want: drift.append(f"{path}:{key}")
+        ctxn.close()
+        record("T-21", not drift, "HTML fallback matches CONTENT.en for every data-i18n element on 3 pages" if not drift else f"drift: {drift[:8]}")
+
+        # ---- T-22: menu label and 404 description translated on load (review R-02, R-11) ----
+        pg.goto(BASE + "/?lang=kk")
+        menu_label = pg.get_attribute('[data-testid="menu"]', "aria-label")
+        pg.goto(BASE + "/404.html?lang=ru")
+        desc = pg.get_attribute('meta[name="description"]', "content")
+        ok = menu_label == comp_kk["menu.open"] and desc == comp_ru["meta.notFoundDescription"]
+        record("T-22", ok, f"kk menu aria-label='{menu_label}'; ru 404 description='{desc}'")
+
+        # ---- T-23: project links have distinguishable accessible names (review R-10) ----
+        pg.goto(BASE + "/?lang=en")
+        names = pg.eval_on_selector_all('[data-section="projects"] a', "as => as.map(a => a.textContent.replace(/\\s+/g,' ').trim() + ' | ' + (document.getElementById(a.getAttribute('aria-describedby')) || {}).textContent)")
+        record("T-23", len(set(names)) == len(names) == 3, f"{len(set(names))} distinct link name+description pairs: {names}")
+
         ctx.close()
 
         # ---- T-06 AC-06 / T-17: mobile menu ----
