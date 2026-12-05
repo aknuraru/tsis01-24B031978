@@ -1,1 +1,40 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English on every main page",high,1
+FR-02,FR,,Home page shows a short introduction (name and study programme) and a visible language selector,high,1
+FR-03,FR,,"Education section shows KBTU, the major (Information Systems, 3rd year) and the previous school (Lyceum No. 172, Almaty)",high,1
+FR-04,FR,,Subjects section lists completed subjects with an accurate one-line description of each,high,1
+FR-05,FR,,"Activities section shows hobbies (swimming, hiking) and achievements (physics olympiad, 2nd place)",high,1
+FR-06,FR,,Projects section describes projects and links only to public GitHub pages that are safe to publish,high,1
+FR-07,FR,,Plans section describes future study and career plans,medium,1
+FR-08,FR,,Contact section gives a professional contact link and the site has a short privacy statement,high,1
+FR-09,FR,,The selected language is remembered between visits and can be set through the ?lang= URL parameter,medium,2
+FR-10,FR,,On narrow screens the navigation collapses into a menu button that opens and closes the section links,medium,2
+NFR-01,NFR,,Responsiveness: every page works from 320 px to 1920 px wide with no horizontal scrolling at 375 px,high,1
+NFR-02,NFR,,"Accessibility: semantic landmarks, skip link, visible keyboard focus, alt text on every image, WCAG AA text contrast",high,2
+NFR-03,NFR,,"Privacy: no phone number, home address, grades, documents or private photos are published",high,1
+NFR-04,NFR,,"Security: site is served only over HTTPS, loads no external or http:// assets, contains no secrets and sends a Content-Security-Policy",high,2
+NFR-05,NFR,,Performance: total page weight under 150 KB with no third-party libraries or web fonts,medium,2
+NFR-06,NFR,,Maintainability: all translatable text lives in one content file (assets/js/content.js) separate from HTML and CSS,medium,1
+NFR-07,NFR,,Usability: any language is reachable in one click and navigation labels use the same terms in all three languages,medium,2
+NFR-08,NFR,,"Encoding: all pages declare UTF-8 and show Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) correctly",high,1
+US-01,US,FR-01,As a Russian-speaking visitor I want to read the whole site in Russian so that I understand it fully,high,1
+AC-01,AC,US-01,"Given the home page, When I select RU, Then all visible text, the page title and <html lang> switch to Russian",high,1
+US-02,US,FR-01,As a Kazakh-speaking visitor I want to read the site in Kazakh so that I can use my native language,high,1
+AC-02,AC,US-02,"Given any main page, When I select KK, Then all visible text is Kazakh and <html lang> is kk",high,1
+AC-03,AC,US-02,"Given the site is in Kazakh, When I select EN, Then all visible text returns to English and <html lang> is en",high,1
+US-03,US,FR-03,As a classmate or teacher I want to see where the student studies and studied so that I know their background,high,1
+AC-04,AC,US-03,"Given the home page, When I open the Education section, Then I see KBTU, Information Systems, 3rd year and Lyceum No. 172",high,1
+US-04,US,FR-06,As a recruiter I want to see projects with safe links so that I can judge practical skills,high,1
+AC-05,AC,US-04,"Given the Projects section, When I click a project link, Then a public HTTPS GitHub page opens in a new tab with rel=noopener",high,1
+US-05,US,FR-10,As a mobile visitor I want a compact menu so that I can navigate on a small screen,medium,2
+AC-06,AC,US-05,"Given a 375 px wide screen, When I tap the menu button, Then the section links appear and the button reports aria-expanded=true",medium,2
+AC-07,AC,US-05,"Given a 375 px wide screen, When any page is loaded in any language, Then there is no horizontal scrolling",high,2
+US-06,US,FR-08,As a visitor I want to contact the student without seeing private data so that both of us stay safe,high,1
+AC-08,AC,US-06,"Given the Contact section, When I read it, Then I see a GitHub link and no phone number or home address",high,1
+US-07,US,FR-01,As a keyboard or screen-reader user I want to navigate the site without a mouse so that the site is accessible to me,high,2
+AC-09,AC,US-07,"Given any page, When I press Tab first, Then a skip link appears and moves focus to the main content",high,2
+AC-10,AC,US-07,"Given any page, When an automated accessibility check runs, Then every image has alt text and no critical violations are reported",high,2
+US-08,US,FR-09,As a returning visitor I want the site to remember my language so that I do not choose it again,medium,2
+AC-11,AC,US-08,"Given I chose RU earlier, When I reload the page or open another page, Then the site is still in Russian",medium,2
+US-09,US,FR-04,As a teacher I want to see completed subjects and future plans so that I can see the student's learning path,medium,1
+AC-12,AC,US-09,"Given the home page, When I open Subjects and Plans, Then four subjects with descriptions and the career plan are shown",medium,1
